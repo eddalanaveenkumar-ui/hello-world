@@ -1,0 +1,18 @@
+{
+  "name": "hawkins-city-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node traffic.test.mjs && node serve.mjs --test && node report.mjs",
+    "pack": "node pack.mjs",
+    "validate": "node realistic-test.mjs",
+    "prestart": "node pack.mjs --textures",
+    "pretest": "node pack.mjs --textures"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "three": "0.160.0"
+  }
+}

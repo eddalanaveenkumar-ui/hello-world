@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import {separateRampDecks} from './src/world/rampClearance.js';import {sampleRoadDeck} from './src/world/roadDeck.js';
+const points=Array.from({length:41},(_,i)=>i*.5-10),s=points.map((x,i)=>i*.5);
+const ramp={type:'ramp',level:2,slope:.12,w:1,n:41,x:points,z:points.map(()=>0),s,len:20,y:points.map(()=>.35)};
+const road={type:'exp',w:2,n:41,x:points.map(()=>0),z:points,s,len:20,y:points.map(()=>.5)};
+const roads=[road,ramp],index={near(x,z,pad,fn){for(const r of roads)for(let i=0;i<r.n-1;i++)fn(r,i)}};
+const before=sampleRoadDeck(ramp,20,0,0).y;
+const report=separateRampDecks(roads,index,{x:0,z:0,radius:7});
+assert.ok(report.adjusted>0);
+assert.ok(sampleRoadDeck(ramp,20,0,0).y-sampleRoadDeck(road,20,0,0).y>=.46-1e-7);
+assert.equal(ramp.y[0],.35);assert.equal(ramp.y[40],.35);
+for(let i=1;i<41;i++)assert.ok(Math.abs(ramp.y[i]-ramp.y[i-1])<=.12*.5+1e-8);
+console.log('Ramp clearance synthetic crossing passed',before,sampleRoadDeck(ramp,20,0,0).y,report);

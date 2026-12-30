@@ -1,0 +1,442 @@
+{
+  "load": [
+    [
+      "Palms",
+      288720
+    ],
+    [
+      "box plain",
+      284232
+    ],
+    [
+      "Terrain",
+      282112
+    ],
+    [
+      "MeshLambertMaterial BufferGeometry",
+      277089
+    ],
+    [
+      "Tidal water",
+      255360
+    ],
+    [
+      "box stone",
+      89592
+    ],
+    [
+      "round steel",
+      88704
+    ],
+    [
+      "box steel",
+      80856
+    ],
+    [
+      "Crosstown viaduct",
+      66944
+    ],
+    [
+      "MeshLambertMaterial CapsuleGeometry",
+      48230
+    ],
+    [
+      "box glass",
+      39552
+    ],
+    [
+      "MeshLambertMaterial CylinderGeometry",
+      37584
+    ]
+  ],
+  "ticks": 179,
+  "contacts": 0,
+  "adapter": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "perf": {
+    "cpu": 10.487500000062084,
+    "sim": 6.514166666691501,
+    "render": 3.7508333332991843,
+    "calls": 179,
+    "triangles": 2186615.3999999994
+  },
+  "fps": 88.82966910948247,
+  "p95": 20.799999999995634,
+  "ratio": 1,
+  "audit": {
+    "rows": [
+      {
+        "district": "Meridian Core",
+        "center": [
+          8.396501457725943,
+          8.431492842535786
+        ],
+        "buildings": 399,
+        "parcels": 340,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Old Quarter",
+        "center": [
+          -50.43083900226757,
+          13.508520790729381
+        ],
+        "buildings": 248,
+        "parcels": 216,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "South Exchange",
+        "center": [
+          -8.380952380952388,
+          60.21717791411043
+        ],
+        "buildings": 352,
+        "parcels": 279,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Sunset Strand",
+        "center": [
+          -15.60090702947846,
+          99.90865712338106
+        ],
+        "buildings": 202,
+        "parcels": 163,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Vector Labs",
+        "center": [
+          53.877551020408156,
+          -26.848670756646214
+        ],
+        "buildings": 282,
+        "parcels": 248,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "University Heights",
+        "center": [
+          -17.41496598639456,
+          -46.781186094069525
+        ],
+        "buildings": 587,
+        "parcels": 409,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Juniper Hills",
+        "center": [
+          -81.8140589569161,
+          -67.1799591002045
+        ],
+        "buildings": 844,
+        "parcels": 579,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Westfield",
+        "center": [
+          -164.02721088435374,
+          -15.503067484662575
+        ],
+        "buildings": 387,
+        "parcels": 241,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Copper Junction",
+        "center": [
+          -95.41950113378685,
+          -7.2528970688479895
+        ],
+        "buildings": 526,
+        "parcels": 373,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Freight District",
+        "center": [
+          -99.156462585034,
+          31.386912065439674
+        ],
+        "buildings": 342,
+        "parcels": 218,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Aero West",
+        "center": [
+          -116.1360544217687,
+          64.35132924335377
+        ],
+        "buildings": 89,
+        "parcels": 60,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Eastgate",
+        "center": [
+          154.8299319727891,
+          -33.58997955010225
+        ],
+        "buildings": 157,
+        "parcels": 135,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Pine Ridge",
+        "center": [
+          50.61224489795919,
+          -90.16257668711656
+        ],
+        "buildings": 271,
+        "parcels": 183,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Prism Strip",
+        "center": [
+          44.353741496598644,
+          79.14723926380367
+        ],
+        "buildings": 138,
+        "parcels": 107,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Docklands",
+        "center": [
+          117.46031746031747,
+          27.10770279481936
+        ],
+        "buildings": 180,
+        "parcels": 138,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Runway South",
+        "center": [
+          -25.91836734693878,
+          79.96319018404907
+        ],
+        "buildings": 163,
+        "parcels": 100,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Highland Terrace",
+        "center": [
+          -61.22448979591837,
+          -54.94069529652352
+        ],
+        "buildings": 37,
+        "parcels": 26,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      },
+      {
+        "district": "Azure Point",
+        "center": [
+          167.48299319727892,
+          -73.97955010224949
+        ],
+        "buildings": 76,
+        "parcels": 61,
+        "gaps": 0,
+        "overlaps": 0,
+        "unsupported": 0
+      }
+    ],
+    "rail": {
+      "issues": [],
+      "grade": 0.04000000000000169,
+      "piers": 139,
+      "lines": [
+        {
+          "name": "Crosstown",
+          "km": 26.78,
+          "stops": [
+            "Westfield",
+            "Copper Junction",
+            "Old Quarter",
+            "Central",
+            "Vector Labs",
+            "North Pass",
+            "Eastgate"
+          ]
+        },
+        {
+          "name": "Coast",
+          "km": 13.1,
+          "stops": [
+            "North Hills",
+            "University Heights",
+            "Central",
+            "Meridian",
+            "South Exchange",
+            "Sunset Strand"
+          ]
+        }
+      ]
+    },
+    "designs": 5822,
+    "repeats": 0,
+    "problems": [],
+    "buildings": 5822,
+    "outside": 542,
+    "parcels": 4392,
+    "counts": {
+      "1": 35,
+      "2": 7,
+      "3": 10,
+      "4": 16,
+      "5": 14,
+      "6": 27,
+      "7": 25,
+      "8": 19,
+      "9": 28,
+      "10": 13,
+      "11": 30,
+      "12": 22,
+      "13": 6,
+      "14": 22,
+      "15": 22,
+      "16": 22,
+      "17": 13,
+      "18": 17,
+      "19": 15,
+      "20": 19,
+      "21": 28,
+      "22": 2,
+      "23": 15,
+      "24": 14,
+      "25": 13,
+      "26": 17,
+      "27": 22,
+      "28": 40,
+      "29": 26,
+      "30": 17,
+      "31": 8,
+      "32": 8,
+      "33": 11,
+      "34": 15,
+      "35": 20,
+      "36": 47,
+      "37": 54,
+      "38": 15,
+      "39": 17,
+      "40": 12,
+      "41": 308,
+      "42": 121,
+      "43": 360,
+      "44": 47,
+      "45": 279,
+      "46": 86,
+      "47": 93,
+      "48": 53,
+      "49": 20,
+      "50": 22,
+      "51": 284,
+      "52": 28,
+      "53": 12,
+      "54": 8,
+      "55": 27,
+      "56": 8,
+      "57": 13,
+      "58": 4,
+      "59": 32,
+      "60": 290,
+      "61": 27,
+      "62": 28,
+      "63": 17,
+      "64": 18,
+      "65": 13,
+      "66": 273,
+      "67": 21,
+      "68": 9,
+      "69": 52,
+      "70": 1,
+      "71": 28,
+      "72": 36,
+      "73": 326,
+      "74": 11,
+      "75": 1,
+      "76": 102,
+      "77": 34,
+      "78": 36,
+      "79": 18,
+      "80": 64,
+      "81": 13,
+      "82": 17,
+      "83": 15,
+      "terminal": 2,
+      "Military": 1,
+      "lookout": 5,
+      "zoo": 2,
+      "quay": 14,
+      "deck": 46,
+      "Central": 1,
+      "play": 190,
+      "farm": 77,
+      "plaza": 5,
+      "grove": 11
+    },
+    "stats": {
+      "trees": 42528,
+      "aircraft": 6,
+      "ships": 17,
+      "containers": 223,
+      "trafficSignals": 1412,
+      "tollGates": 6,
+      "gantries": 20,
+      "powerPoles": 943,
+      "billboards": 108,
+      "beacons": 538,
+      "compounds": 4044,
+      "secure": 787,
+      "railwayStations": 12,
+      "passengerTrains": 4,
+      "palms": 1100,
+      "vehicles": 2792,
+      "pedestrians": 2135
+    },
+    "islands": 18,
+    "exits": 18,
+    "wetEnds": []
+  },
+  "errors": []
+}

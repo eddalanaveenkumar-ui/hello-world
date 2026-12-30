@@ -1,0 +1,5 @@
+# Resume from Cascade
+
+Preserve main 446780425f6f8b21f9981bc65409eb2cccbce5f3, the preceding walk work, and the Cascade checkpoints. Fresh extraction only. Run npm ci and npm start, then open http://127.0.0.1:8027/?local. The prestart step generates src/photos.js from the scans. Do not copy in an old node_modules or a Python environment. Keep testing in Cloud. Physical GPU benchmarking was cancelled.
+
+Start with TASK_TRACKER.md and the supplied evidence. Treat previous CHECKS.md, DEVELOPMENT_PLAN.md and performance notes as historical where they conflict with the current three modes, terrain and cancellation. Complete the P0.3 clearance sweep around thin props, vertical cliff edges, bridges and parking first. Prove safe spawn and exit through all mode transitions, including blocked exits. Then expand the surveyed geographical plan. Retain the working water prototype during that work. The upper stream currently needs independent surface height and bounded bank collisions. Do not mistake a screenshot or one successful replay for full phase acceptance.
