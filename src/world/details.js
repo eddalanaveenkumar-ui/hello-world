@@ -144,7 +144,7 @@ export const lamps = [];
 export function beacon(x, y, z) {
   stats.beacons++;
   lamps.push([x, y, z, 1]);
-  part("box", "led", 0xff3630, x, y, z, 0.044, 0.054, 0.044);
+  part("box", "led", 0xcf2f26, x, y, z, 0.038, 0.046, 0.038);
 }
 export function treeAt(x, z, h, y = groundAt(x, z), species = hash(x * 27 + z)) {
   if(Math.abs(x-site.x)<1.22&&z>site.z-.7&&z<site.z+2.4)return;

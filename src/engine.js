@@ -2,7 +2,7 @@ import {buildFalls} from "./waterfall.js"
 import {wakes} from "./wakes.js"
 import {groundAt,MW,MH} from "./terrain.js"
 let falls,updateWater
-import {grade} from './grade.js'
+import {grade,look} from './grade.js'
 import {climate} from './photo.js';
 import { refract } from "./water.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
@@ -44,7 +44,9 @@ const values = {
   uSun:uniforms.uSun,
   eye: { value: new T.Vector3() },
   nearD: { value: 0 },
-  shade:{value:grade.shade},dark: uniforms.dark, mist:climate.mist, rain:climate.rain,
+  time: uniforms.time,
+  dark: uniforms.dark, mist:climate.mist, rain:climate.rain,
+  ...look,
 };
 const quad = new T.Mesh(
   new T.PlaneGeometry(2, 2),
@@ -58,7 +60,7 @@ const quad = new T.Mesh(
   uniform mat4 world,prev;
   uniform vec3 eye,uSun;
   uniform vec2 pixel;
-  uniform float nearD,dark,mist,rain,shade;
+  uniform float nearD,dark,mist,rain,shade,time,contrast,saturation,vignette,grain;
   varying vec2 p;
   void main(){
     float z=texture2D(depth,p).r;
@@ -96,13 +98,30 @@ const quad = new T.Mesh(
       float h=eye.y+ray.y*(.1+.2*float(i));
       haze+=exp(-max(0.,h)*.115);
     }
-    float light=pow(max(0.,dot(normalize(ray),normalize(uSun))),6.);
-    float f=1.-exp(-min(length(ray),125.)*haze*(.00027+.005*mist+.0018*rain));
-    rgb=mix(rgb,mix(vec3(.61,.71,.81)+vec3(.55,.37,.18)*light,vec3(.044,.065,.114),dark),f);
-    rgb*=1.04-.24*dot(p-.5,p-.5);
+    vec3 rayDir=normalize(ray);
+    float light=pow(max(0.,dot(rayDir,normalize(uSun))),5.);
+    float f=1.-exp(-min(length(ray),150.)*haze*(.00032+.006*mist+.0022*rain));
+    // Aerial perspective is warm looking into the sun and cool away from it,
+    // which keeps long views from turning into a flat grey sheet.
+    vec3 fogDay=mix(vec3(.50,.62,.76),vec3(.82,.72,.58),light*.85+pow(max(0.,rayDir.y),2.)*.12);
+    rgb=mix(rgb,mix(fogDay,vec3(.040,.058,.104),dark),f);
+    // Chroma and a cool-to-warm split tone, applied while the signal is still
+    // scene-referred so the highlights keep their sunlit colour.
+    float lum=dot(rgb,vec3(.2126,.7152,.0722));
+    rgb=mix(vec3(lum),rgb,saturation);
+    float split=smoothstep(.01,.55,lum);
+    rgb*=mix(vec3(.94,1.0,1.075),vec3(1.055,1.0,.935),split);
     gl_FragColor=vec4(rgb,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
+    // Display-referred finish: an S-curve around mid grey (a linear-space curve
+    // would crush the shadows), corner falloff and a whisper of grain.
+    vec3 disp=clamp(gl_FragColor.rgb,0.,1.);
+    vec3 curved=disp*disp*(3.-2.*disp);
+    gl_FragColor.rgb=mix(disp,curved,clamp(contrast*1.05,0.,.85));
+    vec2 q=p-.5;
+    gl_FragColor.rgb*=1.-vignette*pow(clamp(dot(q,q)*2.0,0.,1.),1.35);
+    gl_FragColor.rgb+=(fract(sin(dot(p*vec2(127.1,311.7)+time,vec2(12.9898,78.233)))*43758.5453)-.5)*grain;
   }`,
   }),
 );
@@ -223,8 +242,8 @@ export function renderCity(camera, flying=false) {
   uniforms.waterMix.value = coast && lastWater >= 0 ? 1 : 0;
   renderer.setRenderTarget(target);
   renderer.render(scene, camera);
-  bloom.strength = 0.115 + 0.47 * uniforms.dark.value;
-  bloom.threshold = 1.25 - 0.19 * uniforms.dark.value;
+  bloom.strength = 0.075 + 0.30 * uniforms.dark.value;
+  bloom.threshold = 1.22 - 0.06 * uniforms.dark.value;
   if(!flying && uniforms.dark.value>.08) bloom.render(renderer, null, target);
   renderer.setRenderTarget(null);
   vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);

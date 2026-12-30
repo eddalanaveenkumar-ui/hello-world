@@ -36,7 +36,15 @@ export function skyline(p, b, h, u, w, v, wall, glass, accent) {
   const [name, shape, taper, steps, twist, skin, top] = forms[index];
   const seed = p.variant,
     noise = (i) => hash(i + seed * 37.1);
-  const finish = glass.clone().offsetHSL((noise(4) - 0.5) * 0.148, 0.1, noise(3) * 0.14);
+  // Five glazing families (district tint, bronze, teal, smoked, silver) keep
+  // neighbouring towers from reading as copies of one blue material.
+  const family = Math.floor(noise(44) * 5);
+  const glazeHue = [0, 0.5, -0.085, 0.05, -0.34][family],
+    glazeSat = [0, 0.03, 0.1, -0.05, -0.13][family],
+    glazeLit = [0, 0.05, -0.04, -0.09, 0.15][family];
+  const finish = glass
+    .clone()
+    .offsetHSL(glazeHue + (noise(4) - 0.5) * 0.05, glazeSat, glazeLit + noise(3) * 0.11);
   const trim = skin === "neon" ? accent : wall,
     steel = 0x394957;
   const maxRatio = index === 18 ? 10 : 3.8 + noise(7) * 2.36;

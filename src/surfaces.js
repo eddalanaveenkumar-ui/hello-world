@@ -71,15 +71,31 @@ export function groundFinish(map) {
       s.fragmentShader.replace(
         "#include <map_fragment>",
         `
-      vec3 albedo=texture2D(map,vMapUv).rgb;
-      vec3 turf=texture2D(grass,vMapUv*16.).rgb*vec3(1.54,2.05,2.32);
+      // The shared terrain map is a near-white joint grid; treat it purely as a
+      // multiplicative detail so the baked vertex colour carries the albedo.
+      // (Splatting it instead compounded to ~0.75 linear and bleached quays.)
+      float joint=clamp((texture2D(map,vMapUv).g-.30)/.56,0.,1.);
+      vec3 albedo=vColor*vec3(mix(.70,1.05,joint));
+      // Turf: clover-green base, dry straw patches and a second, darker cut so
+      // lawns read as ground cover rather than a flat green plate.
+      vec3 turf=texture2D(grass,vMapUv*16.).rgb*vec3(1.34,1.72,1.40);
       vec3 dry=texture2D(grass,mat2(.64,.77,-.77,.64)*vMapUv*5.73).rgb;
-      float straw=smoothstep(.045,.26,dry.g);
-      turf*=mix(vec3(.74,.71,.62),vec3(1.49,1.22,.91),straw);
-      vec3 dune=texture2D(sand,vMapUv*12.).rgb*vec3(3.,3.7,4.55);
+      float straw=smoothstep(.05,.30,dry.g);
+      turf*=mix(vec3(.66,.66,.53),vec3(1.44,1.21,.87),straw);
+      float meadow=texture2D(grass,vMapUv*.0156).g;          // district-scale variation
+      turf*=mix(.72,1.20,smoothstep(.18,.74,meadow));
+      turf*=mix(vec3(.84,.93,.78),vec3(1.07,1.02,.92),texture2D(grass,vMapUv*2.3).r);
+      // Sand: warm shell/shingle tones kept well below blown-out white, with a
+      // wet darkening near the waterline and shingle-scale grain.
+      vec3 dune=texture2D(sand,vMapUv*7.).rgb*vec3(1.36,1.26,1.03);
+      dune*=mix(.74,1.10,smoothstep(.20,.80,texture2D(sand,vMapUv*.031).g));
+      dune*=mix(.70,1.06,smoothstep(.10,.55,texture2D(sand,vMapUv*2.1).g));
+      float duneMask=smoothstep(.06,.20,vColor.r-vColor.b);
       albedo=mix(albedo,turf,smoothstep(.008,.05,vColor.g-vColor.r));
-      albedo=mix(albedo,dune,smoothstep(.06,.20,vColor.r-vColor.b));
-      diffuseColor.rgb*=albedo;`,
+      albedo=mix(albedo,dune,duneMask);
+      // Replace, don't compound: the shared base map is a near-white joint grid,
+      // so multiplying by it doubled the albedo and bleached the shoreline.
+      diffuseColor.rgb=albedo*(1.-.10*duneMask);`,
       );
   };
   return m;
@@ -105,7 +121,9 @@ export function paving(kind) {
       float nearby=1.-smoothstep(1.,4.,length(vViewPosition));
       float seam=1.-smoothstep(.004,.008+blur,join);
       float bevel=smoothstep(.008,.021,join)*(1.-smoothstep(.021,.039,join));
-      diffuseColor.rgb*=7.4*(1.+nearby*(.12*bevel-.53*seam-.14*(1.-smoothstep(.02,.15,join))));`,
+      // 5.5x compounded with the near-white slab scan into clipped whites on
+      // broad quays; ~2.9 keeps sunlit concrete light-grey under ACES.
+      diffuseColor.rgb*=vec3(2.98,2.92,2.80)*(1.+nearby*(.12*bevel-.53*seam-.14*(1.-smoothstep(.02,.15,join))));`,
     );
   };
   return m;
