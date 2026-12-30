@@ -9,7 +9,7 @@ import { traffic,footHeight } from './roads.js'
 
 export {developer,hero} from './locomotion.js'
 const anchor=new T.Vector3(),end=new T.Vector3(),aim=new T.Vector3()
-let yaw=0,pitch=.15,targetYaw=0,targetPitch=.15,length=.39,arm=.39,shoulder=.052,carBlend=0
+let yaw=0,pitch=.13,targetYaw=0,targetPitch=.13,length=.62,arm=.62,shoulder=.072,carBlend=0
 let nearby=[]
 function actors(p){
   nearby.length=0
@@ -39,7 +39,7 @@ function spawn(x,z,a,expected){
   if(blocked(x,y,z,.026,.148))return false
   Object.assign(hero,character())
   Object.assign(hero.p,{x,y,z,s:-Math.sin(a),c:-Math.cos(a)})
-  yaw=targetYaw=a;pitch=targetPitch=.15
+  yaw=targetYaw=a;pitch=targetPitch=.13
   return true
 }
 export function place(x,z){
@@ -78,9 +78,9 @@ export function switchRide(){
 }
 export function turn(dx,dy){
   targetYaw-=dx*.002
-  targetPitch=clamp(targetPitch+dy*.002,-.25,.85)
+  targetPitch=clamp(targetPitch+dy*.002,-.22,.95)
 }
-export function zoom(delta){length=clamp(length+delta*.00038,.26,.66)}
+export function zoom(delta){length=clamp(length+delta*.0005,.38,1.02)}
 export function swap(){shoulder=-shoulder}
 function obstacle(x,y,z,r,h){
   if(groundAt(x,z)>y||blocked(x,y,z,r,h))return true
@@ -95,22 +95,22 @@ export function follow(camera,keys,dt){
     drive(dt,keys,camera,traffic)
     const back=Math.atan2(-p.s,-p.c)
     targetYaw+=Math.atan2(Math.sin(back-targetYaw),Math.cos(back-targetYaw))*(1-Math.exp(-5*dt))
-    targetPitch=.20
+    targetPitch=.235
   }else advance(hero,dt,keys,yaw,floor,blocked)
   const t=1-Math.exp(-15*dt)
   carBlend+=(Number(player.active)-carBlend)*(1-Math.exp(-8*dt))
   yaw+=(targetYaw-yaw)*t;pitch+=(targetPitch-pitch)*t
   const s=Math.sin(yaw),c=Math.cos(yaw)
   const side=(1-carBlend)*shoulder
-  const dist=T.MathUtils.lerp(length,.60+.09*Math.abs(player.v),carBlend)
-  anchor.set(p.x,p.y+.118-.035*hero.crouch+.04*carBlend+(player.active?player.collision.strength*.5:0),p.z)
+  const dist=T.MathUtils.lerp(length,.68+.105*Math.abs(player.v),carBlend)
+  anchor.set(p.x,p.y+.132-.035*hero.crouch+.045*carBlend+(player.active?player.collision.strength*.5:0),p.z)
   end.set(p.x+side*c+s*dist*Math.cos(pitch),anchor.y+Math.sin(pitch)*dist,p.z-side*s+c*dist*Math.cos(pitch))
   const safe=clearFraction(anchor,end,.016,obstacle)
   arm=Math.min(safe*dist,arm+dt*.84)
   camera.position.lerpVectors(anchor,end,arm/dist)
-  aim.set(p.x+side*c-s*.20,anchor.y-Math.sin(pitch)*.20,p.z-side*s-c*.20)
+  aim.set(p.x+side*c-s*.30,anchor.y-Math.sin(pitch)*.30,p.z-side*s-c*.30)
   camera.lookAt(aim)
   camera.near=.006
-  camera.fov+=((player.active?66:hero.state==='sprint'?68:59)-camera.fov)*(1-Math.exp(-7*dt))
+  camera.fov+=((player.active?64:hero.state==='sprint'?66:56)-camera.fov)*(1-Math.exp(-7*dt))
   camera.updateProjectionMatrix()
 }

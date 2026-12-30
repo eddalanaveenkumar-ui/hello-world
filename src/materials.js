@@ -24,7 +24,7 @@ function surface(type, rough, metal, light) {
       for (let x = 0; x < 256; x += 16)
         for (let y = 0; y < 256; y += 16) {
           c.fillStyle = gray(
-            [151 + noise() * 104, 42, 95, 65, type === "glass" && noise() < 0.25 ? 196 : 0][i],
+            [151 + noise() * 104, 42, 95, 65, type === "glass" && noise() < 0.58 ? 214 : 0][i],
           );
           c.fillRect(x + 1, y + 1, 14, 13);
           if (!i) {
@@ -126,7 +126,7 @@ function surface(type, rough, metal, light) {
             `
  #include <emissivemap_fragment>
  float occupied=fract(sin(dot(floor(vMapUv*16.)+shade,vec2(13.1,71.9)))*4621.);
- totalEmissiveRadiance*=.13+.87*step(.54,occupied);
+ totalEmissiveRadiance*=.11+.89*step(.46,occupied);
  totalEmissiveRadiance*=mix(vec3(1.,.83,.56),vec3(.39,.85,2.75),smoothstep(.33,.68,shade))*(.44+shade*.65);`,
           )
           .replace(

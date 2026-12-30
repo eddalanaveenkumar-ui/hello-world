@@ -127,8 +127,8 @@ function leafMap(pine) {
     c.lineTo(x, y);
     c.stroke();
     for (let j = 0; j < 12; j++) {
-      const g = 90 + rng() * 165;
-      c.fillStyle = "rgb(" + g + "," + g + "," + g * 0.9 + ")";
+      const g = 62 + rng() * 152;
+      c.fillStyle = "rgb(" + g * 0.84 + "," + g + "," + g * 0.62 + ")";
       const lx = x + (rng() - .5) * 58, ly = y + (rng() - .5) * 58, angle = rng() * 3;
       c.beginPath();
       c.ellipse(

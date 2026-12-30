@@ -60,7 +60,7 @@ export function joinWalks(roads,scene,lift,groundAt){
   }
   edge.finish()
   const m=new T.MeshStandardMaterial({...scans.concrete_floor_worn_001,side:T.DoubleSide,vertexColors:true,normalScale:new T.Vector2(.3,.3)})
-  m.color.setScalar(2.35)
+  m.color.setRGB(1.85,1.8,1.72)
   m.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
       #include <map_fragment>

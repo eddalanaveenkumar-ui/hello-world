@@ -505,11 +505,11 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const HAZE = C("#b6cedc"),
+const HAZE = C("#b2bcc4"),
   FOG = 0.0043;
-scene.background = C("#bdd9ed");
+scene.background = C("#b2bcc4");
 scene.fog = new THREE.FogExp2(HAZE, FOG);
-scene.add(new THREE.HemisphereLight("#cfe2ff", "#5b5238", 1.7));
+scene.add(new THREE.HemisphereLight("#bcd6f2", "#4b4230", 1.7));
 export const lights = [];
 const sun = new THREE.DirectionalLight("#fff0d6", 3.1);
 sun.position.set(-225, 86, -150);
@@ -1519,8 +1519,8 @@ function addRoads(prepareRail) {
   if (STAGE >= 4) list.forEach(placePillars);
 
   const flat = roadFinish;
-  casing.mesh(flat("#a3a39b", 0));
-  ["", "#525961", "#555a60", "#565d63", "#575c63", "#474e56"].forEach((c, i) => {
+  casing.mesh(flat("#93938c", 0));
+  ["", "#4c5052", "#4e5254", "#4a4e50", "#474b4d", "#3d4245"].forEach((c, i) => {
     if (c) fills[i].mesh(flat(c, i));
   });
   const lines = {};

@@ -1,6 +1,6 @@
 // Shared by the sky, shadows, surface shader, post-processing and launch.
 import {Vector3} from 'three'
-export const light={value:new Vector3(-225,86,-150)}
+export const light={value:new Vector3(-225,109,-150)}
 export function settings(U,setScale){
   const root=document.querySelector('#tuning')
   const options=document.createElement('select')
